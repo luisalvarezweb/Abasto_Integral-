@@ -1,0 +1,346 @@
+
+/* =====================================
+   ABASTO INTEGRAL
+   Sistema de gestión empresarial
+   ===================================== */
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --negro: #171717;
+    --negro-claro: #242424;
+    --dorado: #c9a449;
+    --dorado-claro: #e2c878;
+    --blanco: #ffffff;
+    --fondo: #f4f4f2;
+    --gris: #777777;
+    --borde: #e5e5e5;
+    --verde: #23865b;
+    --rojo: #c94b4b;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--negro);
+    line-height: 1.5;
+}
+
+/* ESTRUCTURA PRINCIPAL */
+.contenedor {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* BARRA LATERAL */
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 8px;
+    margin-bottom: 8px;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 195px;
+    max-height: 125px;
+    object-fit: contain;
+}
+
+.subtitulo-sidebar {
+    text-align: center;
+    color: var(--dorado-claro);
+    font-size: 13px;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    color: #dddddd;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 7px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover {
+    background: var(--dorado);
+    color: var(--negro);
+    transform: translateX(4px);
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: var(--negro);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* SECCIÓN DE BIENVENIDA */
+.bienvenida {
+    background: linear-gradient(120deg, #242424, #3b3322);
+    color: var(--blanco);
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--dorado);
+}
+
+.bienvenida h2 {
+    color: var(--dorado-claro);
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+.bienvenida p {
+    color: #eeeeee;
+    font-size: 14px;
+}
+
+/* TARJETAS DE INDICADORES */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--dorado);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+}
+
+.tarjeta h3 {
+    font-size: 13px;
+    color: var(--gris);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--negro);
+}
+
+/* PANELES Y GRÁFICAS */
+.panel {
+    background: var(--blanco);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: var(--negro);
+    border-left: 4px solid var(--dorado);
+    padding-left: 10px;
+}
+
+.panel canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+/* TABLAS */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+thead {
+    background: var(--negro);
+    color: var(--blanco);
+}
+
+th, td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #fbf6e9;
+}
+
+/* CAMPO DE BÚSQUEDA */
+#buscarProducto {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px 13px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+#buscarProducto:focus {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(201, 164, 73, 0.15);
+}
+
+/* PIE DE PÁGINA */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* ADAPTACIÓN A TABLETAS */
+@media (max-width: 1000px) {
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar {
+        width: 215px;
+        min-width: 215px;
+    }
+
+    .contenido {
+        padding: 22px;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 650px) {
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .logo {
+        max-width: 150px;
+        max-height: 95px;
+    }
+
+    .subtitulo-sidebar {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .sidebar nav a {
+        text-align: center;
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .contenido {
+        padding: 17px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .bienvenida {
+        padding: 20px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+    }
+
+    .tarjeta p {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 380px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+}
