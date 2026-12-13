@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sistema de gestión empresarial de Abasto Integral">
+
+    <title>Abasto Integral | Sistema de Gestión Empresarial</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- Biblioteca jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Biblioteca Chart.js para gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <!-- LOGOTIPO -->
+            <div class="logo-container">
+                <img
+                    src="img/logo-abasto.png"
+                    alt="Logotipo de Abasto Integral"
+                    class="logo">
+            </div>
+
+            <p class="subtitulo-sidebar">Sistema empresarial</p>
+
+            <!-- NAVEGACIÓN -->
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#ventas">Ventas</a>
+                <a href="#inventario">Inventario</a>
+                <a href="#clientes">Clientes</a>
+                <a href="#proveedores">Proveedores</a>
+                <a href="#empleados">Empleados</a>
+            </nav>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido" id="inicio">
+
+            <header>
+                <h1>Panel de control</h1>
+                <p>Bienvenido al sistema de gestión de Abasto Integral</p>
+            </header>
+
+            <!-- PRESENTACIÓN -->
+            <section class="bienvenida">
+                <h2>Gestión inteligente de tu negocio</h2>
+                <p>
+                    Administra ventas, inventario, clientes,
+                    proveedores y desempeño del personal
+                    desde un solo lugar.
+                </p>
+            </section>
+
+            <!-- INDICADORES GENERALES -->
+            <section class="indicadores">
+
+                <article class="tarjeta">
+                    <h3>Ventas del mes</h3>
+                    <p>$48,500</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Pedidos registrados</h3>
+                    <p>128</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Productos en inventario</h3>
+                    <p>245</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Empleados activos</h3>
+                    <p>3</p>
+                </article>
+
+            </section>
+
+            <!-- GRÁFICA DE VENTAS -->
+            <section class="panel">
+                <h2>Resumen de ventas</h2>
+                <canvas id="graficoVentas"></canvas>
+            </section>
+
+            <!-- GRÁFICA DE INVENTARIO -->
+            <section class="panel">
+                <h2>Inventario por categoría</h2>
+                <canvas id="graficoInventario"></canvas>
+            </section>
+
+            <!-- MÓDULO DE VENTAS -->
+            <section class="panel" id="ventas">
+
+                <h2>Registro de ventas</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaVentas">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- MÓDULO DE INVENTARIO -->
+            <section class="panel" id="inventario">
+
+                <h2>Control de inventario</h2>
+
+                <input
+                    type="text"
+                    id="buscarProducto"
+                    placeholder="Buscar producto...">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Existencias</th>
+                            <th>Precio</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaInventario">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- MÓDULO DE CLIENTES -->
+            <section class="panel" id="clientes">
+
+                <h2>Registro de clientes</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Tipo</th>
+                            <th>Contacto</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaClientes">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- MÓDULO DE PROVEEDORES -->
+            <section class="panel" id="proveedores">
+
+                <h2>Control de proveedores</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Proveedor</th>
+                            <th>Producto</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaProveedores">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- MÓDULO DE EMPLEADOS -->
+            <section class="panel" id="empleados">
+
+                <h2>Desempeño del personal</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Empleado</th>
+                            <th>Ventas realizadas</th>
+                            <th>Desempeño</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEmpleados">
+                    </tbody>
+                </table>
+
+            </section>
+
+            <!-- PIE DE PÁGINA -->
+            <footer>
+                <p>
+                    Abasto Integral |
+                    Sistema de Gestión Empresarial
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- ARCHIVO JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
